@@ -334,6 +334,40 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .book-shell {
+    width: clamp(250px, 68vw, 380px);
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-height: none;
+  }
+
+  .book-intro-stage {
+    min-height: 100svh;
+  }
+
+  .book-floater {
+    max-width: min(70vw, 280px);
+    white-space: normal;
+    text-align: center;
+  }
+
+  .book-intro-stage .intro-butterfly span {
+    animation-duration: 1.2s;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-shell {
+    width: min(78vw, 310px);
+  }
+
+  .book-intro-stage .book-floater {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+}
+
 /* ==========================================================================
    Phase 2 — futuristic developer workspace tokens (same sage & beige family,
    sharpened with cool glass, grid and glow values).

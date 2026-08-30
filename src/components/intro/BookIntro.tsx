@@ -71,9 +71,9 @@ export function BookIntro({ onEnter, onPageTurn, onStartSound, muted, onMute, re
 
   return (
     <section
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-20"
+      className="book-intro-stage relative flex min-h-screen touch-pan-y flex-col items-center justify-center overflow-hidden px-4 py-12 sm:px-6 sm:py-20"
       onPointerMove={(e) => {
-        if (reduced) return;
+        if (reduced || e.pointerType !== "mouse") return;
         const r = e.currentTarget.getBoundingClientRect();
         ry.set(((e.clientX - r.left) / r.width - 0.5) * 18);
         rx.set(-((e.clientY - r.top) / r.height - 0.5) * 12);
@@ -152,7 +152,7 @@ export function BookIntro({ onEnter, onPageTurn, onStartSound, muted, onMute, re
           />
 
           {/* open spread underneath the cover */}
-          <div className="relative h-[62vh] max-h-[560px] w-[min(80vw,410px)]">
+          <div className="book-shell relative h-[62vh] max-h-[560px] w-[min(80vw,410px)]">
             <div className="paper-sheet absolute inset-y-2 left-3 right-1 rounded-r-2xl rounded-l-sm" />
             {/* page thickness */}
             <div
@@ -283,7 +283,7 @@ export function BookIntro({ onEnter, onPageTurn, onStartSound, muted, onMute, re
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.7, delay: reduced ? 0 : f.delay }}
-                  className="glass-panel animate-float absolute whitespace-nowrap rounded-full px-4 py-2 font-body text-[10px] uppercase tracking-[0.22em] text-foreground"
+                  className="book-floater glass-panel animate-float absolute whitespace-nowrap rounded-full px-4 py-2 font-body text-[10px] uppercase tracking-[0.22em] text-foreground"
                   style={{ left: f.left, top: f.top }}
                 >
                   {f.text}
