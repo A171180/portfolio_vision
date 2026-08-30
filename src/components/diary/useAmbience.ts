@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Tiny WebAudio ambience: a soft filtered-noise "paper/rain" bed plus
- * one-shot page-turn and pen-scratch textures. No audio files needed.
+ * Optional flute ambience plus one-shot page-turn and pen-scratch textures.
  */
 export function useAmbience() {
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const ctxRef = useRef<AudioContext | null>(null);
   const bedRef = useRef<{ src: AudioBufferSourceNode; gain: GainNode } | null>(null);
+  const musicRef = useRef<HTMLAudioElement | null>(null);
 
   const ctx = useCallback(() => {
     if (!ctxRef.current && typeof window !== "undefined") {
       const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return null;
       ctxRef.current = new AC();
     }
     return ctxRef.current;
@@ -29,31 +30,34 @@ export function useAmbience() {
     return buf;
   }, []);
 
-  const startBed = useCallback(
-    (rain: boolean) => {
-      const c = ctx();
-      if (!c) return;
-      bedRef.current?.src.stop();
-      const src = c.createBufferSource();
-      src.buffer = noiseBuffer(c);
-      src.loop = true;
-      const filter = c.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = rain ? 1400 : 620;
-      const gain = c.createGain();
-      gain.gain.value = 0.0;
-      src.connect(filter).connect(gain).connect(c.destination);
-      src.start();
-      gain.gain.linearRampToValueAtTime(rain ? 0.06 : 0.035, c.currentTime + 2);
-      bedRef.current = { src, gain };
-    },
-    [ctx, noiseBuffer],
-  );
-
   const stopBed = useCallback(() => {
     bedRef.current?.src.stop();
     bedRef.current = null;
+    if (musicRef.current) {
+      musicRef.current.pause();
+      musicRef.current.currentTime = 0;
+    }
   }, []);
+  const startMusic = useCallback(((_rain = false) => {
+    if (typeof window === "undefined") return;
+    const isNew = !musicRef.current;
+    const music = musicRef.current ?? new Audio("/audio/krishna-flute.wav");
+    musicRef.current = music;
+    music.preload = "auto";
+    music.loop = true;
+    music.volume = 0.1;
+
+    const playFromMiddle = () => {
+      if (!Number.isFinite(music.duration) || music.duration <= 0) return;
+      music.currentTime = music.duration / 2;
+      void music.play().catch(() => undefined);
+    };
+    if (music.readyState >= 1 && Number.isFinite(music.duration)) playFromMiddle();
+    else {
+      music.addEventListener("loadedmetadata", playFromMiddle, { once: true });
+      if (isNew) music.load();
+    }
+  }), []);
 
   const blip = useCallback(
     (freq: number, dur: number, type: OscillatorType = "sine") => {
@@ -97,16 +101,15 @@ export function useAmbience() {
         const next = !m;
         if (next) stopBed();
         else {
-          ctx()?.resume();
-          startBed(rain);
+          startMusic();
         }
         return next;
       });
     },
-    [ctx, startBed, stopBed],
+    [ctx, startMusic, stopBed],
   );
 
   useEffect(() => () => stopBed(), [stopBed]);
 
-  return { muted, toggleMute, pageTurn, blip, restartBed: startBed };
+  return { muted, toggleMute, pageTurn, blip, stopBed, startMusic };
 }

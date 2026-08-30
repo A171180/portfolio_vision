@@ -20,7 +20,9 @@ export function ContactSection({ onSent }: { onSent: () => void }) {
         data: {
           name: String(fd.get("name") ?? ""),
           email: String(fd.get("email") ?? ""),
+          subject: String(fd.get("subject") ?? ""),
           message: String(fd.get("message") ?? ""),
+          website: String(fd.get("website") ?? ""),
         },
       });
       form.reset();
@@ -80,6 +82,30 @@ export function ContactSection({ onSent }: { onSent: () => void }) {
 
             <label
               className="mt-5 block font-mono text-[10px] uppercase tracking-[0.24em] text-primary"
+              htmlFor="subject"
+            >
+              Subject
+            </label>
+            <input
+              id="subject"
+              name="subject"
+              required
+              minLength={2}
+              className="mt-2 w-full rounded-xl border border-glass-line bg-card/60 px-4 py-3 font-body text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+
+            {/* Honeypot - should remain empty */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] h-0 w-0 opacity-0"
+            />
+
+            <label
+              className="mt-5 block font-mono text-[10px] uppercase tracking-[0.24em] text-primary"
               htmlFor="message"
             >
               Message
@@ -122,7 +148,6 @@ export function ContactSection({ onSent }: { onSent: () => void }) {
             {[
               { label: "GitHub", href: LINKS.github },
               { label: "LinkedIn", href: LINKS.linkedin },
-              { label: "Email", href: LINKS.email },
             ].map((l) => (
               <a
                 key={l.label}

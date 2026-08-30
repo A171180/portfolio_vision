@@ -14,9 +14,24 @@ export function ProjectsSection({ highlight }: { highlight: string[] }) {
           Things I built, and what they taught me.
         </h2>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {PROJECTS.map((p, i) => {
             const dim = highlight.length > 0 && !highlight.includes(p.slug);
+            const visualTheme =
+              p.slug === "creative-portfolio"
+                ? {
+                    gradient: "linear-gradient(135deg, rgba(217, 170, 104, 0.95), rgba(92, 66, 44, 0.9) 45%, rgba(25, 18, 12, 0.96))",
+                    accent: "rgba(255, 250, 241, 0.18)",
+                    title: "PORTFOLIO",
+                    chip: "Editorial",
+                  }
+                : {
+                    gradient: "linear-gradient(135deg, rgba(96, 130, 184, 0.9), rgba(31, 48, 80, 0.96) 45%, rgba(8, 13, 25, 1))",
+                    accent: "rgba(176, 222, 255, 0.18)",
+                    title: "AI MVP",
+                    chip: "Product",
+                  };
+
             return (
               <motion.div
                 key={p.slug}
@@ -34,15 +49,29 @@ export function ProjectsSection({ highlight }: { highlight: string[] }) {
                   intensity={9}
                 >
                   <div
-                    className="grid-floor relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-2xl"
-                    style={{ background: "var(--gradient-cream)" }}
+                    className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10"
+                    style={{ background: visualTheme.gradient }}
                   >
-                    <span
-                      aria-hidden
-                      className="absolute inset-0 opacity-70 transition-transform duration-700 group-hover:scale-110"
-                      style={{ background: "radial-gradient(circle at 30% 30%, var(--glow), transparent 65%)" }}
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.35),transparent_30%),linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.02))]" />
+                    <div className="absolute inset-0 opacity-80 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:28px_28px]" />
+                    <div
+                      className="absolute left-5 top-5 h-20 w-20 rounded-2xl border border-white/20 backdrop-blur-md"
+                      style={{ background: visualTheme.accent }}
                     />
-                    <span className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground">
+                    <div className="absolute bottom-5 right-5 w-[60%] rounded-2xl border border-white/15 bg-black/15 p-3 backdrop-blur-sm">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[8px] uppercase tracking-[0.25em] text-white/70">{visualTheme.title}</span>
+                        <span className="rounded-full border border-white/20 bg-white/10 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-white/80">
+                          {visualTheme.chip}
+                        </span>
+                      </div>
+                      <div className="mt-3 h-10 rounded-xl bg-white/10" />
+                      <div className="mt-2 flex gap-2">
+                        <div className="h-2 flex-1 rounded-full bg-white/30" />
+                        <div className="h-2 w-12 rounded-full bg-white/20" />
+                      </div>
+                    </div>
+                    <span className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
                       0{i + 1} / case study
                     </span>
                   </div>

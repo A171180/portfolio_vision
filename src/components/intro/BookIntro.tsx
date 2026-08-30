@@ -6,13 +6,28 @@ type Props = {
   /** called when the book-to-digital transition finishes */
   onEnter: () => void;
   onPageTurn: () => void;
+  onStartSound: () => void;
+  muted: boolean;
+  onMute: () => void;
   reduced: boolean;
 };
 
 const FLOATERS = [
-  { text: "FULL STACK DEVELOPER", left: "-8%", top: "18%", delay: 0.4 },
-  { text: "C++ • PYTHON • JAVASCRIPT", left: "62%", top: "38%", delay: 0.7 },
+  { text: "I LIVE IN CODE, AND BUILD BEYOND WHAT EXISTS", left: "-8%", top: "18%", delay: 0.4 },
+  { text: "BUILD WHAT TOMORROW NEEDS", left: "62%", top: "38%", delay: 0.7 },
   { text: "BUILDING IDEAS INTO WORKING PRODUCTS", left: "2%", top: "78%", delay: 1 },
+];
+
+const BOTANICALS = [
+  { left: "7%", top: "18%", scale: 0.82, delay: 0.2 },
+  { left: "87%", top: "24%", scale: 0.64, delay: 1.8 },
+  { left: "12%", top: "74%", scale: 0.56, delay: 2.6 },
+  { left: "91%", top: "76%", scale: 0.74, delay: 1.1 },
+];
+
+const BUTTERFLIES = [
+  { left: "18%", top: "30%", delay: 0, duration: 13 },
+  { left: "78%", top: "62%", delay: 4, duration: 16 },
 ];
 
 
@@ -21,7 +36,7 @@ const FLOATERS = [
  * above the open pages, then "Next Chapter" turns the page and morphs the
  * paper into the digital workspace.
  */
-export function BookIntro({ onEnter, onPageTurn, reduced }: Props) {
+export function BookIntro({ onEnter, onPageTurn, onStartSound, muted, onMute, reduced }: Props) {
   const [stage, setStage] = useState<"closed" | "opening" | "chapter" | "turning" | "morph">("closed");
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
@@ -39,6 +54,7 @@ export function BookIntro({ onEnter, onPageTurn, reduced }: Props) {
   const open = () => {
     if (stage !== "closed") return;
     onPageTurn();
+    onStartSound();
     setStage("opening");
     setTimeout(() => setStage("chapter"), ms(1900));
   };
@@ -79,6 +95,36 @@ export function BookIntro({ onEnter, onPageTurn, reduced }: Props) {
         animate={{ opacity: stage === "morph" ? 0.9 : 0.12 }}
         transition={{ duration: 1.2 }}
       />
+
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        {BOTANICALS.map((flower, i) => (
+          <motion.div
+            key={i}
+            className="intro-flower absolute"
+            style={{ left: flower.left, top: flower.top, scale: flower.scale }}
+            animate={reduced ? { opacity: 0.5 } : { y: [0, -9, 0], rotate: [-2, 2, -2], opacity: [0.34, 0.58, 0.34] }}
+            transition={{ duration: 7 + i, delay: flower.delay, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <span className="intro-flower__stem" />
+            <span className="intro-flower__bloom">
+              <i /><i /><i /><i /><b />
+            </span>
+            <span className="intro-flower__leaf intro-flower__leaf--left" />
+            <span className="intro-flower__leaf intro-flower__leaf--right" />
+          </motion.div>
+        ))}
+        {BUTTERFLIES.map((butterfly, i) => (
+          <motion.div
+            key={i}
+            className="intro-butterfly absolute"
+            style={{ left: butterfly.left, top: butterfly.top }}
+            animate={reduced ? { opacity: 0.42 } : { x: [0, 34, 8, -20, 0], y: [0, -28, -48, -12, 0], rotate: [-8, 8, -4, 10, -8], opacity: [0, 0.62, 0.52, 0.62, 0] }}
+            transition={{ duration: butterfly.duration, delay: butterfly.delay, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <span /><span />
+          </motion.div>
+        ))}
+      </div>
 
       {/* camera push-in wrapper */}
       <motion.div
@@ -122,11 +168,22 @@ export function BookIntro({ onEnter, onPageTurn, reduced }: Props) {
               style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
               animate={
                 stage === "turning" || stage === "morph"
-                  ? { rotateY: -168, skewY: 1.5 }
+                  ? { rotateY: -168, rotateZ: -1.5, skewY: 1.5 }
                   : { rotateY: 0, skewY: 0 }
               }
               transition={{ duration: reduced ? 0.25 : 1.3, ease: [0.32, 0.9, 0.2, 1] }}
             >
+
+            <motion.div
+              aria-hidden
+              className="chapter-ink pointer-events-none absolute inset-y-2 left-3 right-1 rounded-r-2xl"
+              animate={
+                stage === "turning"
+                  ? { opacity: [0, 0.8, 0], scale: [0.94, 1.03, 1.08], rotateZ: [0, -2, 0] }
+                  : { opacity: 0, scale: 0.94 }
+              }
+              transition={{ duration: reduced ? 0.25 : 1.5, ease: [0.16, 1, 0.3, 1] }}
+            />
               <motion.div
                 className="absolute inset-0 rounded-r-2xl"
                 animate={{ opacity: stage === "morph" ? 1 : 0 }}
@@ -188,7 +245,7 @@ export function BookIntro({ onEnter, onPageTurn, reduced }: Props) {
                 </p>
                 <div className="mx-auto mt-5 h-px w-16 bg-cream/50" />
                 <p className="mt-5 font-body text-[11px] uppercase tracking-[0.4em] text-cream/85">
-                  Full Stack Developer
+                  I live in code, and build beyond what exists
                 </p>
               </div>
             </motion.button>
@@ -208,6 +265,16 @@ export function BookIntro({ onEnter, onPageTurn, reduced }: Props) {
               >
                 HELLO, I&apos;M ADITYA
               </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 22, letterSpacing: "0.12em" }}
+                animate={{ opacity: 1, y: -2, letterSpacing: "0.3em" }}
+                exit={{ opacity: 0, y: -55 }}
+                transition={{ duration: 1, delay: reduced ? 0 : 0.25 }}
+                className="pointer-events-none absolute left-1/2 top-[calc(50%+10px)] w-[min(82vw,440px)] -translate-x-1/2 text-center font-mono text-[9px] uppercase text-primary"
+              >
+                Build what tomorrow needs
+              </motion.p>
 
               {FLOATERS.map((f) => (
                 <motion.div
@@ -257,6 +324,16 @@ export function BookIntro({ onEnter, onPageTurn, reduced }: Props) {
           )}
         </AnimatePresence>
       </div>
+
+      <motion.button
+        type="button"
+        onClick={onMute}
+        whileTap={{ scale: 0.96 }}
+        className="absolute bottom-7 right-6 z-10 rounded-full border border-glass-line bg-glass/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground backdrop-blur-md transition hover:text-foreground"
+        aria-label={muted ? "Turn ambience on" : "Turn ambience off"}
+      >
+        {muted ? "Sound off" : "Sound on"}
+      </motion.button>
 
       {/* morph flash into the workspace */}
       <AnimatePresence>

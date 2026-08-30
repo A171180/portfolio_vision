@@ -19,7 +19,7 @@ export function Experience() {
   const [evening, setEvening] = useState(false);
   const [highlight, setHighlight] = useState<string[]>([]);
   const [reduced, setReduced] = useState(false);
-  const { muted, toggleMute, pageTurn, blip, restartBed } = useAmbience();
+  const { muted, toggleMute, pageTurn, blip, stopBed, startMusic } = useAmbience();
 
   useEffect(() => {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -27,8 +27,7 @@ export function Experience() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("evening", evening);
-    if (!muted) restartBed(evening);
-  }, [evening, muted, restartBed]);
+  }, [evening]);
 
   /* track the active section for the nav */
   useEffect(() => {
@@ -71,7 +70,15 @@ export function Experience() {
             <BookIntro
               reduced={reduced}
               onPageTurn={pageTurn}
-              onEnter={() => setPhase("workspace")}
+              onStartSound={() => {
+                if (!muted) startMusic();
+              }}
+              muted={muted}
+              onMute={() => toggleMute(evening)}
+              onEnter={() => {
+                stopBed();
+                setPhase("workspace");
+              }}
             />
           </motion.div>
         ) : (
@@ -98,8 +105,6 @@ export function Experience() {
               onJump={jump}
               evening={evening}
               onEvening={() => setEvening((e) => !e)}
-              muted={muted}
-              onMute={() => toggleMute(evening)}
             />
 
             <main className="relative z-10">

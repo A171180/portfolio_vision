@@ -206,6 +206,12 @@ Hovering reveals a small cream card with experience, projects, and a fun fact â
 
 - On submit: a small paper airplane folds from the page, drifts upward, and transforms into a soft glowing envelope/email icon.
 
+### Contact Form Storage
+
+The contact form sends `name`, `email`, `subject`, `message`, `recipientEmail`, `replyTo`, `source`, and `receivedAt` to the n8n webhook configured by `N8N_WEBHOOK_URL`. Copy `.env.example` to `.env` for local development. `CONTACT_RECIPIENT_EMAIL` controls which inbox receives the notification.
+
+In n8n, activate the workflow and connect the `POST /contact` Webhook node to both a storage node such as Google Sheets, Airtable, or a database and an Email Send node. Configure the Email Send node with `To: {{ $json.recipientEmail }}`, `Reply To: {{ $json.replyTo }}`, and a message using `{{ $json.name }}`, `{{ $json.email }}`, `{{ $json.subject }}`, and `{{ $json.message }}`. The `/webhook-test/contact` URL only works while the workflow is listening after clicking **Execute workflow**; use the active `/webhook/contact` URL for deployed sites.
+
 ---
 
 ## Hidden Easter Eggs

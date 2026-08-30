@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import photo from "@/assets/aditya.jpg.asset.json";
+import photo from "@/assets/aditya.jpg";
 import { CONSTELLATION, type SectionId } from "@/data/portfolio";
 
 export function HomeSection({ onJump }: { onJump: (id: SectionId) => void }) {
@@ -94,7 +94,7 @@ export function HomeSection({ onJump }: { onJump: (id: SectionId) => void }) {
           />
           <div className="animate-float oval-frame relative aspect-[3/4]">
             <img
-              src={photo.url}
+              src={photo}
               alt="Aditya Sharma standing on a rooftop"
               className="h-full w-full object-cover"
             />

@@ -1,4 +1,4 @@
-import photo from "@/assets/aditya.jpg.asset.json";
+import photo from "@/assets/aditya.jpg";
 import { NAV, type SectionId } from "@/data/portfolio";
 
 type Props = {
@@ -6,11 +6,9 @@ type Props = {
   onJump: (id: SectionId) => void;
   evening: boolean;
   onEvening: () => void;
-  muted: boolean;
-  onMute: () => void;
 };
 
-export function GlassNav({ active, onJump, evening, onEvening, muted, onMute }: Props) {
+export function GlassNav({ active, onJump, evening, onEvening }: Props) {
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3">
       <nav className="glass-panel mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full px-3 py-2">
@@ -21,7 +19,7 @@ export function GlassNav({ active, onJump, evening, onEvening, muted, onMute }: 
           aria-label="Aditya Sharma — home"
         >
           <img
-            src={photo.url}
+            src={photo}
             alt="Portrait of Aditya Sharma"
             className="h-8 w-8 rounded-full object-cover object-top glow-ring"
             loading="lazy"
@@ -55,14 +53,6 @@ export function GlassNav({ active, onJump, evening, onEvening, muted, onMute }: 
             className="rounded-full border border-glass-line px-3 py-1.5 font-body text-[10px] uppercase tracking-[0.18em] text-foreground"
           >
             {evening ? "Day" : "Night"}
-          </button>
-          <button
-            type="button"
-            onClick={onMute}
-            aria-pressed={!muted}
-            className="rounded-full border border-glass-line px-3 py-1.5 font-body text-[10px] uppercase tracking-[0.18em] text-foreground"
-          >
-            {muted ? "Sound off" : "Sound on"}
           </button>
         </div>
       </nav>

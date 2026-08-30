@@ -18,7 +18,6 @@ export const CONSTELLATION = [
   "Next.js",
   "SQL",
   "AI",
-  "n8n",
 ] as const;
 
 export type Skill = {
@@ -32,7 +31,6 @@ export const SKILL_GROUPS: { group: string; items: Skill[] }[] = [
   {
     group: "Programming",
     items: [
-      { name: "C++", use: "Data structures, algorithms and coursework problem solving.", projects: [] },
       { name: "Python", use: "Scripts, automation glue and working with AI APIs.", projects: ["insight-bot", "flow-desk"] },
       { name: "JavaScript", use: "The language behind everything I ship on the web.", projects: ["studio-site", "insight-bot", "flow-desk"] },
     ],
@@ -61,16 +59,7 @@ export const SKILL_GROUPS: { group: string; items: Skill[] }[] = [
     group: "AI & Automation",
     items: [
       { name: "AI APIs", use: "Adding language models into real product features.", projects: ["insight-bot"] },
-      { name: "n8n", use: "Workflows that move data between apps without babysitting.", projects: ["flow-desk"] },
       { name: "AI-assisted dev", use: "Building and shipping ideas fast, then hardening them.", projects: ["studio-site", "insight-bot", "flow-desk"] },
-    ],
-  },
-  {
-    group: "Tools",
-    items: [
-      { name: "Git", use: "Version control and disciplined commits.", projects: [] },
-      { name: "GitHub", use: "Hosting work, issues and collaboration.", projects: [] },
-      { name: "VS Code", use: "My daily workspace, heavily customised.", projects: [] },
     ],
   },
 ];
@@ -91,40 +80,29 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: "studio-site",
-    name: "Studio Site",
-    tagline: "A cinematic marketing site built in a weekend",
-    overview: "An interactive single-page site with scroll-driven motion and a small content layer.",
-    problem: "Small creators need a site that feels premium, but agency work is slow and expensive.",
+    slug: "creative-portfolio",
+    name: "Creative Portfolio",
+    tagline: "A premium portfolio experience with motion and storytelling",
+    overview: "A premium portfolio website crafted to feel editorial and immersive while still staying fast and easy to navigate.",
+    problem: "A personal brand needs to feel distinctive and memorable without looking like a template or a generic agency site.",
     solution:
-      "A component-driven front end with a design-token system, so the whole look can be re-themed from one file.",
-    stack: ["Next.js", "React", "CSS", "AI-assisted dev"],
+      "A layered interface with rich typography, glass panels, 3D motion details, and a clear narrative flow that feels tailored to the work.",
+    stack: ["React", "Vite", "Motion", "Tailwind"],
     development:
-      "Motion is composed from a few reusable primitives instead of one-off animations, which keeps the bundle small and the feel consistent.",
-    result: "Went from idea to a deployed, responsive site in a weekend — and it still loads fast on mobile.",
+      "The experience was designed around gestures, composition and contrast — each section is structured to make the portfolio feel like a living story rather than a static grid.",
+    result: "The result is a visual identity that feels high-end, memorable and polished enough to make the work stand out on first glance.",
   },
   {
-    slug: "insight-bot",
-    name: "Insight Bot",
-    tagline: "Turning documents into answers",
-    overview: "A small assistant that reads a set of documents and answers questions about them.",
-    problem: "Useful information gets buried in long PDFs and notes nobody re-reads.",
-    solution: "A Node service that chunks and indexes text, then asks a language model with only the relevant context.",
-    stack: ["Node.js", "Python", "AI APIs", "REST APIs"],
+    slug: "ai-mvp",
+    name: "AI MVP",
+    tagline: "A focused AI product that turns raw data into useful answers",
+    overview: "A lightweight AI product built to help users extract insight from documents, prompts and fragmented information quickly.",
+    problem: "Teams lose time digging through long files, scattered notes and repetitive research tasks instead of making decisions.",
+    solution: "A retrieval-first AI workflow that summarizes context, answers targeted questions and keeps the interaction clear and useful.",
+    stack: ["Node.js", "Python", "AI APIs", "React"],
     development:
-      "Most of the work was retrieval quality, not prompting — better chunking beat any clever prompt I tried.",
-    result: "Answers with sources in a couple of seconds, and it taught me how much engineering sits under an AI feature.",
-  },
-  {
-    slug: "flow-desk",
-    name: "Flow Desk",
-    tagline: "Automation with a dashboard in front of it",
-    overview: "A dashboard on top of n8n workflows, so automations are visible instead of invisible.",
-    problem: "Automations silently fail, and nobody notices until something downstream breaks.",
-    solution: "Workflows write their runs into SQL; a React dashboard shows status, history and failures at a glance.",
-    stack: ["React", "Node.js", "SQL", "n8n", "Python"],
-    development: "Everything is event-driven — each workflow step reports in, so the UI never has to poll the tools.",
-    result: "Failed runs are caught the same day instead of a week later.",
+      "The product was shaped around trust and clarity: relevant context, clean prompting, and a simple experience that keeps user attention on the answer instead of the tooling.",
+    result: "It gave the concept a strong MVP foundation with fast validation, meaningful user value and a clear path to product expansion.",
   },
 ];
 
