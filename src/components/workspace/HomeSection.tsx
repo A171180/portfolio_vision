@@ -26,20 +26,13 @@ export function HomeSection({ onJump }: { onJump: (id: SectionId) => void }) {
             Aditya Sharma
           </motion.h1>
 
-          <p className="mt-3 font-display text-xl text-primary sm:text-2xl">Full Stack Developer</p>
+          <p className="mt-3 font-display text-xl text-primary sm:text-2xl">Computer Science Student</p>
 
           <p className="mt-5 max-w-md font-body text-base leading-relaxed text-muted-foreground">
             I build, experiment, and turn ideas into working digital experiences.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => onJump("projects")}
-              className="rounded-full bg-primary px-6 py-3 font-body text-[11px] uppercase tracking-[0.24em] text-primary-foreground transition hover:opacity-90"
-            >
-              Explore My Work
-            </button>
             <button
               type="button"
               onClick={() => onJump("contact")}

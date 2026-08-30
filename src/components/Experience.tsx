@@ -7,7 +7,6 @@ import { GlassNav } from "@/components/workspace/GlassNav";
 import { HomeSection } from "@/components/workspace/HomeSection";
 import { AboutSection } from "@/components/workspace/AboutSection";
 import { SkillsSection } from "@/components/workspace/SkillsSection";
-import { ProjectsSection } from "@/components/workspace/ProjectsSection";
 import { ContactSection } from "@/components/workspace/ContactSection";
 import { Particles } from "@/components/diary/Particles";
 import { useAmbience } from "@/components/diary/useAmbience";
@@ -116,10 +115,9 @@ export function Experience() {
                   blip(620, 0.08);
                 }}
               />
-              <ProjectsSection highlight={highlight} />
               <ContactSection onSent={() => blip(880, 0.35, "triangle")} />
               <footer className="border-t border-glass-line px-5 py-10 text-center font-body text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                Aditya Sharma — Full Stack Developer
+                Aditya Sharma
               </footer>
             </main>
           </motion.div>

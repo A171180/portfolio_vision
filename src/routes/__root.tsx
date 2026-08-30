@@ -77,10 +77,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aditya Sharma — Full Stack Developer" },
-      { name: "description", content: "Portfolio of Aditya Sharma, a Full Stack Developer building interactive web experiences, applications, and AI-powered experiments." },
+      { title: "Aditya Sharma" },
+      { name: "description", content: "Portfolio of Aditya Sharma, a Computer Science student building interactive web experiences and AI-driven ideas." },
       { name: "author", content: "Aditya Sharma" },
-      { property: "og:title", content: "Aditya Sharma — Full Stack Developer" },
+      { property: "og:title", content: "Aditya Sharma" },
       { property: "og:description", content: "A cinematic book-to-digital interactive developer portfolio." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

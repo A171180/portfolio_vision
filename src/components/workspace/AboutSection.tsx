@@ -30,8 +30,7 @@ export function AboutSection() {
       <div className="mx-auto max-w-6xl">
         <p className="font-body text-[10px] uppercase tracking-[0.4em] text-muted-foreground">About</p>
         <h2 className="mt-4 max-w-2xl font-display text-[clamp(1.6rem,3.6vw,2.6rem)] font-semibold leading-tight tracking-tight">
-          I&apos;m a Computer Science student focused on becoming a Full Stack Developer — turning
-          concepts into working websites and applications.
+          I&apos;m a Computer Science student turning ideas into working websites, experiments, and digital experiences.
         </h2>
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
