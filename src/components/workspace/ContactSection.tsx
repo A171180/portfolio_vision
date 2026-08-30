@@ -1,12 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { sendContactMessage } from "@/lib/contact.functions";
 import { LINKS } from "@/data/portfolio";
 
 export function ContactSection({ onSent }: { onSent: () => void }) {
-  const send = useServerFn(sendContactMessage);
   const [pending, setPending] = useState(false);
   const [flying, setFlying] = useState(false);
 
@@ -16,14 +14,12 @@ export function ContactSection({ onSent }: { onSent: () => void }) {
     const fd = new FormData(form);
     setPending(true);
     try {
-      await send({
-        data: {
-          name: String(fd.get("name") ?? ""),
-          email: String(fd.get("email") ?? ""),
-          subject: String(fd.get("subject") ?? ""),
-          message: String(fd.get("message") ?? ""),
-          website: String(fd.get("website") ?? ""),
-        },
+      await sendContactMessage({
+        name: String(fd.get("name") ?? ""),
+        email: String(fd.get("email") ?? ""),
+        subject: String(fd.get("subject") ?? ""),
+        message: String(fd.get("message") ?? ""),
+        website: String(fd.get("website") ?? ""),
       });
       form.reset();
       setFlying(true);
