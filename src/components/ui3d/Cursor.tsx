@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
 /**
@@ -8,6 +8,7 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 export function Cursor() {
   const [enabled, setEnabled] = useState(false);
   const [active, setActive] = useState(false);
+  const activeRef = useRef(false);
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const rx = useSpring(x, { stiffness: 320, damping: 26, mass: 0.4 });
@@ -23,7 +24,11 @@ export function Cursor() {
       x.set(e.clientX);
       y.set(e.clientY);
       const el = e.target as HTMLElement | null;
-      setActive(!!el?.closest("a,button,input,textarea,[role='button'],[data-magnetic]"));
+      const nextActive = !!el?.closest("a,button,input,textarea,[role='button'],[data-magnetic]");
+      if (nextActive !== activeRef.current) {
+        activeRef.current = nextActive;
+        setActive(nextActive);
+      }
     };
     window.addEventListener("pointermove", move);
     return () => {
