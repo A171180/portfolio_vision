@@ -7,7 +7,6 @@ export function useAmbience() {
   const [muted, setMuted] = useState(false);
   const ctxRef = useRef<AudioContext | null>(null);
   const bedRef = useRef<{ src: AudioBufferSourceNode; gain: GainNode } | null>(null);
-  const musicRef = useRef<HTMLAudioElement | null>(null);
 
   const ctx = useCallback(() => {
     if (!ctxRef.current && typeof window !== "undefined") {
@@ -33,31 +32,7 @@ export function useAmbience() {
   const stopBed = useCallback(() => {
     bedRef.current?.src.stop();
     bedRef.current = null;
-    if (musicRef.current) {
-      musicRef.current.pause();
-      musicRef.current.currentTime = 0;
-    }
   }, []);
-  const startMusic = useCallback(((_rain = false) => {
-    if (typeof window === "undefined") return;
-    const isNew = !musicRef.current;
-    const music = musicRef.current ?? new Audio(`${import.meta.env.BASE_URL}audio/krishna-flute.wav`);
-    musicRef.current = music;
-    music.preload = "none";
-    music.loop = true;
-    music.volume = 0.1;
-
-    const playFromMiddle = () => {
-      if (!Number.isFinite(music.duration) || music.duration <= 0) return;
-      music.currentTime = music.duration / 2;
-      void music.play().catch(() => undefined);
-    };
-    if (music.readyState >= 1 && Number.isFinite(music.duration)) playFromMiddle();
-    else {
-      music.addEventListener("loadedmetadata", playFromMiddle, { once: true });
-      if (isNew) music.load();
-    }
-  }), []);
 
   const blip = useCallback(
     (freq: number, dur: number, type: OscillatorType = "sine") => {
@@ -96,20 +71,16 @@ export function useAmbience() {
   }, [ctx, muted, noiseBuffer]);
 
   const toggleMute = useCallback(
-    (rain = false) => {
+    () => {
       setMuted((m) => {
-        const next = !m;
-        if (next) stopBed();
-        else {
-          startMusic();
-        }
-        return next;
+        if (!m) stopBed();
+        return !m;
       });
     },
-    [ctx, startMusic, stopBed],
+    [stopBed],
   );
 
   useEffect(() => () => stopBed(), [stopBed]);
 
-  return { muted, toggleMute, pageTurn, blip, stopBed, startMusic };
+  return { muted, toggleMute, pageTurn, blip, stopBed };
 }

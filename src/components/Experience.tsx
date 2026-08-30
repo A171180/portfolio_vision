@@ -13,7 +13,7 @@ export function Experience() {
   const [active, setActive] = useState<SectionId>("home");
   const [evening, setEvening] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const { muted, toggleMute, pageTurn, blip, stopBed, startMusic } = useAmbience();
+  const { muted, toggleMute, pageTurn, blip, stopBed } = useAmbience();
 
   useEffect(() => {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -63,11 +63,9 @@ export function Experience() {
             <BookIntro
               reduced={reduced}
               onPageTurn={pageTurn}
-              onStartSound={() => {
-                if (!muted) startMusic();
-              }}
+              onStartSound={() => undefined}
               muted={muted}
-              onMute={() => toggleMute(evening)}
+              onMute={toggleMute}
               onEnter={() => {
                 stopBed();
                 setPhase("workspace");
