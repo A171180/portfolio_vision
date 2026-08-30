@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 type Season = "spring" | "summer" | "autumn" | "winter";
 
@@ -16,18 +16,17 @@ function currentSeason(): Season {
  */
 export function Particles({ evening }: { evening: boolean }) {
   const season = useMemo(currentSeason, []);
-  const [drift, setDrift] = useState({ x: 0, y: 0 });
+  const layerRef = useRef<HTMLDivElement>(null);
   const raf = useRef(0);
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
       cancelAnimationFrame(raf.current);
-      raf.current = requestAnimationFrame(() =>
-        setDrift({
-          x: (e.clientX / window.innerWidth - 0.5) * 26,
-          y: (e.clientY / window.innerHeight - 0.5) * 18,
-        }),
-      );
+      raf.current = requestAnimationFrame(() => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 26;
+        const y = (e.clientY / window.innerHeight - 0.5) * 18;
+        layerRef.current?.style.setProperty("transform", `translate3d(${x}px, ${y}px, 0)`);
+      });
     };
     window.addEventListener("pointermove", onMove);
     return () => {
@@ -59,8 +58,9 @@ export function Particles({ evening }: { evening: boolean }) {
   return (
     <div
       aria-hidden
+      ref={layerRef}
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      style={{ transform: `translate3d(${drift.x}px, ${drift.y}px, 0)`, transition: "transform 1.6s ease-out" }}
+      style={{ transform: "translate3d(0, 0, 0)", transition: "transform 1.6s ease-out" }}
     >
       {motes.map((m, i) => (
         <span

@@ -90,6 +90,10 @@ export function HomeSection({ onJump }: { onJump: (id: SectionId) => void }) {
               src={photo}
               alt="Aditya Sharma standing on a rooftop"
               className="h-full w-full object-cover"
+              width="340"
+              height="453"
+              loading="lazy"
+              decoding="async"
             />
             <div
               aria-hidden

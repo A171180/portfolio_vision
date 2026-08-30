@@ -41,9 +41,9 @@ export function useAmbience() {
   const startMusic = useCallback(((_rain = false) => {
     if (typeof window === "undefined") return;
     const isNew = !musicRef.current;
-    const music = musicRef.current ?? new Audio("/audio/krishna-flute.wav");
+    const music = musicRef.current ?? new Audio(`${import.meta.env.BASE_URL}audio/krishna-flute.wav`);
     musicRef.current = music;
-    music.preload = "auto";
+    music.preload = "none";
     music.loop = true;
     music.volume = 0.1;
 
