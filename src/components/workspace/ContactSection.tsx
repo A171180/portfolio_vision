@@ -50,7 +50,13 @@ export function ContactSection({ onSent }: { onSent: () => void }) {
         </p>
 
         <div className="mt-12 grid gap-10 md:grid-cols-[1.2fr_0.8fr]">
-          <form onSubmit={submit} className="glass-panel relative rounded-3xl p-6 sm:p-8">
+          <form
+            onSubmit={submit}
+            onPointerDown={(event) => event.stopPropagation()}
+            onPointerMove={(event) => event.stopPropagation()}
+            onPointerUp={(event) => event.stopPropagation()}
+            className="glass-panel relative rounded-3xl p-6 sm:p-8"
+          >
             <label className="block font-mono text-[10px] uppercase tracking-[0.24em] text-primary" htmlFor="name">
               Name
             </label>

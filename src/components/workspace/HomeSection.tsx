@@ -1,11 +1,22 @@
 import { motion } from "motion/react";
 import photo from "@/assets/aditya.jpg";
+import { FlowerGrowth } from "@/components/FlowerGrowth";
 import { CONSTELLATION, type SectionId } from "@/data/portfolio";
 
-export function HomeSection({ onJump }: { onJump: (id: SectionId) => void }) {
+export function HomeSection({
+  onJump,
+  reduced,
+}: {
+  onJump: (id: SectionId) => void;
+  reduced: boolean;
+}) {
   return (
-    <section id="home" className="relative flex min-h-screen items-center px-5 pt-32 pb-20">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+    <section
+      id="home"
+      className="relative isolate flex min-h-screen items-center overflow-x-clip px-5 pt-32 pb-20"
+    >
+      <FlowerGrowth reduced={reduced} />
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 14 }}
@@ -26,7 +37,9 @@ export function HomeSection({ onJump }: { onJump: (id: SectionId) => void }) {
             Aditya Sharma
           </motion.h1>
 
-          <p className="mt-3 font-display text-xl text-primary sm:text-2xl">Computer Science Student</p>
+          <p className="mt-3 font-display text-xl text-primary sm:text-2xl">
+            Computer Science Student
+          </p>
 
           <p className="mt-5 max-w-md font-body text-base leading-relaxed text-muted-foreground">
             I build, experiment, and turn ideas into working digital experiences.

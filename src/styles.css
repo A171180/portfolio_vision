@@ -93,11 +93,8 @@
 
   --shadow-tint: oklch(0.28 0.016 110 / 0.35);
   --light-warm: oklch(0.98 0.03 85 / 0.85);
-  --gradient-paper: radial-gradient(
-      120% 80% at 50% -10%,
-      var(--light-warm),
-      transparent 65%
-    ),
+  --gradient-paper:
+    radial-gradient(120% 80% at 50% -10%, var(--light-warm), transparent 65%),
     linear-gradient(180deg, var(--paper) 0%, var(--paper-aged) 100%);
   --gradient-sage: linear-gradient(140deg, var(--sage-soft), var(--sage-deep));
   --gradient-cream: linear-gradient(160deg, var(--cream), var(--paper-aged));
@@ -133,7 +130,8 @@
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-body);
-    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M4 24 L7 17 L20 4 L24 8 L11 21 Z' fill='%232E2E24'/><path d='M4 24 L7 17 L9 19 Z' fill='%23C9B79C'/></svg>")
+    cursor:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M4 24 L7 17 L20 4 L24 8 L11 21 Z' fill='%232E2E24'/><path d='M4 24 L7 17 L9 19 Z' fill='%23C9B79C'/></svg>")
         4 24,
       auto;
     transition:
@@ -152,19 +150,22 @@
 
 /* Cursor states */
 @utility cursor-feather {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'><path d='M25 4C14 6 7 14 5 26c8-2 15-8 20-22z' fill='%237A8C7E'/><path d='M5 26 L25 4' stroke='%23F1EEE6' stroke-width='1.2'/></svg>")
+  cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'><path d='M25 4C14 6 7 14 5 26c8-2 15-8 20-22z' fill='%237A8C7E'/><path d='M5 26 L25 4' stroke='%23F1EEE6' stroke-width='1.2'/></svg>")
       6 6,
     pointer;
 }
 
 @utility cursor-glow {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='12' cy='12' r='5' fill='%237A8C7E' opacity='0.85'/><circle cx='12' cy='12' r='10' fill='none' stroke='%23C9B79C' stroke-width='1'/></svg>")
+  cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='12' cy='12' r='5' fill='%237A8C7E' opacity='0.85'/><circle cx='12' cy='12' r='10' fill='none' stroke='%23C9B79C' stroke-width='1'/></svg>")
       12 12,
     pointer;
 }
 
 @utility cursor-ribbon {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='28'><path d='M5 2h14v24l-7-6-7 6z' fill='%23C9B79C' stroke='%232E2E24' stroke-width='1'/></svg>")
+  cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='28'><path d='M5 2h14v24l-7-6-7 6z' fill='%23C9B79C' stroke='%232E2E24' stroke-width='1'/></svg>")
       12 4,
     pointer;
 }
@@ -187,7 +188,8 @@
     inset: 0;
     pointer-events: none;
     opacity: 0.5;
-    background-image: radial-gradient(
+    background-image:
+      radial-gradient(
         circle at 18% 22%,
         color-mix(in oklab, var(--tan) 22%, transparent) 0,
         transparent 42%
@@ -212,7 +214,8 @@
 }
 
 @utility linen-weave {
-  background-image: repeating-linear-gradient(
+  background-image:
+    repeating-linear-gradient(
       90deg,
       color-mix(in oklab, var(--sage-deep) 12%, transparent) 0 1px,
       transparent 1px 3px
@@ -225,7 +228,8 @@
 }
 
 @utility dry-brush {
-  background-image: radial-gradient(
+  background-image:
+    radial-gradient(
       60% 40% at 10% 20%,
       color-mix(in oklab, var(--tan) 30%, transparent),
       transparent 70%
@@ -401,7 +405,8 @@
 }
 
 @utility grid-floor {
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
@@ -472,10 +477,18 @@
   transform-origin: 50% 100%;
 }
 
-.intro-flower__bloom i:nth-child(1) { transform: rotate(0deg) translateY(-8px); }
-.intro-flower__bloom i:nth-child(2) { transform: rotate(72deg) translateY(-8px); }
-.intro-flower__bloom i:nth-child(3) { transform: rotate(144deg) translateY(-8px); }
-.intro-flower__bloom i:nth-child(4) { transform: rotate(216deg) translateY(-8px); }
+.intro-flower__bloom i:nth-child(1) {
+  transform: rotate(0deg) translateY(-8px);
+}
+.intro-flower__bloom i:nth-child(2) {
+  transform: rotate(72deg) translateY(-8px);
+}
+.intro-flower__bloom i:nth-child(3) {
+  transform: rotate(144deg) translateY(-8px);
+}
+.intro-flower__bloom i:nth-child(4) {
+  transform: rotate(216deg) translateY(-8px);
+}
 .intro-flower__bloom b {
   inset: 14px;
   background: var(--sage-deep);
@@ -491,8 +504,14 @@
   background: color-mix(in oklab, var(--sage) 72%, transparent);
 }
 
-.intro-flower__leaf--left { left: 4px; transform: rotate(24deg); }
-.intro-flower__leaf--right { left: 25px; transform: scaleX(-1) rotate(24deg); }
+.intro-flower__leaf--left {
+  left: 4px;
+  transform: rotate(24deg);
+}
+.intro-flower__leaf--right {
+  left: 25px;
+  transform: scaleX(-1) rotate(24deg);
+}
 
 .intro-butterfly {
   display: flex;
@@ -526,16 +545,217 @@
   animation-delay: -0.45s;
 }
 
+.butterfly-layer {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  overflow-x: hidden;
+  pointer-events: none;
+}
+
+.butterfly-layer__item {
+  position: absolute;
+  top: var(--home-y);
+  left: var(--home-x);
+  width: 58px;
+  height: 58px;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  animation: butterfly-arrive 650ms ease-out var(--arrival-delay) both;
+}
+
+.butterfly-layer__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: scale(var(--butterfly-size, 1));
+  filter: drop-shadow(0 3px 5px color-mix(in oklab, var(--shadow-tint) 35%, transparent));
+}
+
+.butterfly-layer__wing {
+  transform-box: fill-box;
+  animation: butterfly-layer-flap var(--flap-speed, 1s) ease-in-out infinite alternate;
+}
+
+.butterfly-layer__wing--left {
+  transform-origin: 100% 50%;
+}
+
+.butterfly-layer__wing--right {
+  transform-origin: 0% 50%;
+}
+
+.butterfly-layer--reduced .butterfly-layer__item {
+  opacity: 1;
+  animation: none;
+}
+
+.butterfly-layer--reduced .butterfly-layer__wing {
+  transform: none;
+  animation: none;
+}
+
+.evening .butterfly-layer__art,
+.evening .flower-growth svg {
+  filter: saturate(0.76);
+}
+
+.flower-growth {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(200px, 30vw, 380px);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px color-mix(in oklab, var(--shadow-tint) 20%, transparent));
+}
+
+.flower-growth svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.flower-growth__stem {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flower-rise 950ms cubic-bezier(0.2, 0.7, 0.25, 1) var(--flower-delay) both;
+}
+
+.flower-growth__stem-line {
+  fill: none;
+  stroke: #71856a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.flower-growth__leaf {
+  fill: #819477;
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: flower-unfurl 520ms ease-out calc(var(--flower-delay) + 360ms) both;
+}
+
+.flower-growth__leaf--right {
+  fill: #9aa487;
+  transform-origin: 100% 50%;
+}
+
+.flower-growth__bloom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flower-bloom 650ms cubic-bezier(0.2, 0.75, 0.25, 1.1) calc(var(--flower-delay) + 510ms)
+    both;
+}
+
+.flower-growth__ground {
+  stroke: color-mix(in oklab, var(--sage-deep) 36%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.flower-growth--reduced .flower-growth__stem,
+.flower-growth--reduced .flower-growth__leaf,
+.flower-growth--reduced .flower-growth__bloom {
+  transform: none;
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes butterfly-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.84;
+  }
+}
+
+@keyframes butterfly-layer-flap {
+  to {
+    transform: scaleX(0.28);
+  }
+}
+
+@keyframes flower-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes flower-unfurl {
+  from {
+    opacity: 0;
+    transform: scale(0.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes flower-bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 639px) {
+  .butterfly-layer__item:nth-child(n + 4) {
+    display: none;
+  }
+
+  .butterfly-layer__item:nth-child(1) {
+    --home-x: 13%;
+    --home-y: 72%;
+  }
+
+  .butterfly-layer__item:nth-child(2) {
+    --home-x: 39%;
+    --home-y: 81%;
+  }
+
+  .butterfly-layer__item:nth-child(3) {
+    --home-x: 23%;
+    --home-y: 56%;
+  }
+
+  .flower-growth {
+    width: 200px;
+  }
+}
+
 .chapter-ink {
   background:
-    radial-gradient(circle at 32% 45%, color-mix(in oklab, var(--sage-soft) 65%, transparent), transparent 18%),
-    radial-gradient(circle at 70% 55%, color-mix(in oklab, var(--tan) 55%, transparent), transparent 22%);
+    radial-gradient(
+      circle at 32% 45%,
+      color-mix(in oklab, var(--sage-soft) 65%, transparent),
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at 70% 55%,
+      color-mix(in oklab, var(--tan) 55%, transparent),
+      transparent 22%
+    );
   mix-blend-mode: screen;
   filter: blur(12px);
 }
 
 @keyframes butterfly-wing {
-  to { transform: rotateY(62deg) scale(0.72); }
+  to {
+    transform: rotateY(62deg) scale(0.72);
+  }
 }
 
 /* Custom cursor: hide the native one only on precise pointers */
