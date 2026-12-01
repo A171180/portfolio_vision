@@ -219,20 +219,31 @@ export function ButterflyLayer({ reduced }: { reduced: boolean }) {
           const angle = seconds * butterfly.orbitSpeed + butterfly.phase;
           targetX = pointerX + Math.cos(angle) * butterfly.orbitRadius;
           targetY = pointerY + Math.sin(angle) * butterfly.orbitRadius;
+          targetX = Math.max(18, Math.min(width - 18, targetX));
+          targetY = Math.max(42, Math.min(height - 22, targetY));
+
+          if (Math.hypot(targetX - pointerX, targetY - pointerY) < butterfly.orbitRadius) {
+            const centerAngle = Math.atan2(height / 2 - pointerY, width / 2 - pointerX);
+            targetX = pointerX + Math.cos(centerAngle) * butterfly.orbitRadius;
+            targetY = pointerY + Math.sin(centerAngle) * butterfly.orbitRadius;
+          }
         }
 
         targetX = Math.max(18, Math.min(width - 18, targetX));
         targetY = Math.max(42, Math.min(height - 22, targetY));
 
         const spring = scrollOffsets[index];
-        spring.velocity += scrollDelta * butterfly.scrollFactor * 12;
+        spring.position = Math.max(
+          -115,
+          Math.min(115, spring.position + scrollDelta * butterfly.scrollFactor),
+        );
         spring.velocity += -spring.position * 18 * deltaSeconds;
         spring.velocity *= Math.exp(-6 * deltaSeconds);
         spring.position = Math.max(
           -115,
           Math.min(115, spring.position + spring.velocity * deltaSeconds),
         );
-        targetY += spring.position;
+        targetY = Math.max(22, Math.min(height - 18, targetY + spring.position));
 
         const easing = following
           ? 1 - Math.pow(1 - butterfly.follow, deltaSeconds * 60)
